@@ -57,3 +57,15 @@ class StudentResponse(StudentBase):
     id: int
     joined_date: date | None = None
     model_config = ConfigDict(from_attributes=True)
+
+
+# --- Email Schemas ---
+class EmailRequest(BaseModel):
+    to: EmailStr = Field(..., description="Receiver email address")
+    subject: str = Field(..., min_length=1, max_length=200)
+    message: str = Field(..., min_length=1, max_length=10000)
+
+
+class EmailResponse(BaseModel):
+    status: str
+    message: str

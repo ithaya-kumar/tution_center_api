@@ -2,8 +2,11 @@ from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.email_service import EmailSendError, send_email_via_smtp
 from app.models import Student, Teacher
 from app.schemas import (
+    EmailRequest,
+    EmailResponse,
     StudentCreate,
     StudentResponse,
     StudentUpdate,
@@ -137,3 +140,19 @@ def delete_student(student_id: int, db: Session = Depends(get_db)):
     db.delete(student)
     db.commit()
     return {"status": "deleted", "id": student_id}
+
+
+# ==================== SMTP EMAIL ====================
+
+@app.post("/send-email", response_model=EmailResponse, tags=["Email"])
+def send_email(payload: EmailRequest):
+    try:
+        send_email_via_smtp(
+            to_email=payload.to,
+            subject=payload.subject,
+            body=payload.message,
+        )
+    except EmailSendError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    return EmailResponse(status="success", message=f"Email sent to {payload.to}.")
