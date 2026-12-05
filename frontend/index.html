@@ -65,6 +65,25 @@
             <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
           </div>
         </form>
+
+        <hr class="divider" />
+
+        <h2>Send Email</h2>
+        <form id="email-form">
+          <div class="form-group">
+            <label for="email-to">To (Email) *</label>
+            <input type="email" id="email-to" placeholder="e.g. student@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="email-subject">Subject *</label>
+            <input type="text" id="email-subject" placeholder="e.g. Class Update" required />
+          </div>
+          <div class="form-group">
+            <label for="email-message">Message *</label>
+            <textarea id="email-message" rows="3" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" id="send-email-btn" class="btn btn-primary">Send Email</button>
+        </form>
       </section>
 
       <!-- Students Table -->

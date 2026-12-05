@@ -19,6 +19,12 @@ const totalStudentsEl = document.getElementById("total-students");
 const loadingEl = document.getElementById("loading");
 const statusMessageEl = document.getElementById("status-message");
 
+const emailForm = document.getElementById("email-form");
+const emailToInput = document.getElementById("email-to");
+const emailSubjectInput = document.getElementById("email-subject");
+const emailMessageInput = document.getElementById("email-message");
+const sendEmailBtn = document.getElementById("send-email-btn");
+
 let allStudents = [];
 
 function showMessage(text, type = "success") {
@@ -57,6 +63,7 @@ function renderStudents(students) {
         <td>${escapeHtml(s.grade)}</td>
         <td>${s.teacher_id ?? "-"}</td>
         <td class="actions-cell">
+          <button class="btn btn-email" onclick="selectEmail('${escapeHtml(s.email)}')">Email</button>
           <button class="btn btn-edit" onclick="editStudent(${s.id})">Edit</button>
           <button class="btn btn-delete" onclick="deleteStudent(${s.id})">Delete</button>
         </td>
@@ -185,6 +192,42 @@ studentForm.addEventListener("submit", async (e) => {
 
 cancelBtn.addEventListener("click", resetForm);
 searchInput.addEventListener("input", applySearchFilter);
+
+window.selectEmail = function (email) {
+  emailToInput.value = email;
+  emailSubjectInput.focus();
+};
+
+emailForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  sendEmailBtn.disabled = true;
+  sendEmailBtn.textContent = "Sending...";
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/send-email`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: emailToInput.value.trim(),
+        subject: emailSubjectInput.value.trim(),
+        message: emailMessageInput.value.trim(),
+      }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.detail || "Failed to send email.");
+    }
+
+    showMessage(data.message || "Email sent successfully!");
+    emailForm.reset();
+  } catch (err) {
+    showMessage(err.message, "error");
+  } finally {
+    sendEmailBtn.disabled = false;
+    sendEmailBtn.textContent = "Send Email";
+  }
+});
 
 // Initial load
 fetchStudents();
