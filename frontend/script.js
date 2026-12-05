@@ -1,5 +1,5 @@
 // Configurable FastAPI backend URL
-const API_BASE_URL = "http://127.0.0.1:8001";
+const API_BASE_URL = "http://187.127.131.244:9002";
 
 const studentForm = document.getElementById("student-form");
 const studentIdInput = document.getElementById("student-id");
