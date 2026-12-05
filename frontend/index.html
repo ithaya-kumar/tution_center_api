@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuition Center — Student Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Tuition Center</h1>
+        <p class="subtitle">Student Management Dashboard</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Students</span>
+        <span id="total-students" class="stat-value">0</span>
+      </div>
+    </header>
+
+    <div id="status-message" class="status-message hidden"></div>
+
+    <main class="main-grid">
+      <!-- Add / Edit Student Form -->
+      <section class="card">
+        <h2 id="form-title">Add New Student</h2>
+        <form id="student-form">
+          <input type="hidden" id="student-id" />
+
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="e.g. Arun" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="e.g. arun@student.com" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="text" id="phone" placeholder="e.g. 9123456780" />
+            </div>
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="4" max="100" placeholder="e.g. 15" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="grade">Grade *</label>
+              <input type="text" id="grade" placeholder="e.g. 10th Grade" required />
+            </div>
+            <div class="form-group">
+              <label for="teacher_id">Teacher ID</label>
+              <input type="number" id="teacher_id" min="1" placeholder="e.g. 1" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Add Student</button>
+            <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Students Table -->
+      <section class="card">
+        <div class="table-header">
+          <h2>Students List</h2>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search by name or email..."
+          />
+        </div>
+
+        <div id="loading" class="loading hidden">Loading students...</div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Age</th>
+                <th>Grade</th>
+                <th>Teacher ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <!-- Rows populated by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
